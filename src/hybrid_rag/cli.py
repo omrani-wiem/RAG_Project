@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import sys
 import time
 from pathlib import Path
 
@@ -176,6 +177,7 @@ def main() -> None:
     s = sub.add_parser("policy-latency"); s.add_argument("policy"); s.add_argument("query")
     s.set_defaults(fn=cmd_policy_latency)
 
+    sys.stdout.reconfigure(encoding="utf-8")  # consoles Windows (cp1252)
     args = p.parse_args()
     args.fn(args)
 

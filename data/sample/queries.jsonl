@@ -1,0 +1,24 @@
+{"id": "q01", "text": "reciprocal_rank_fusion function implementation", "qtype": "code", "lang": "en", "groups": ["eng"], "relevant": {"code-rrf": 2, "doc-rrf-fr": 1}}
+{"id": "q02", "text": "où est définie la fonction knapsack_compile ?", "qtype": "code", "lang": "fr", "groups": ["eng"], "relevant": {"code-knapsack": 2}}
+{"id": "q03", "text": "open_acl_session set_config app.user_groups", "qtype": "code", "lang": "en", "groups": ["eng"], "relevant": {"code-acl": 2, "doc-rls-fr": 1}}
+{"id": "q04", "text": "cross_encoder_rerank timeout", "qtype": "code", "lang": "en", "groups": ["eng"], "relevant": {"code-rerank": 2, "meet-sprint-fr": 1}}
+{"id": "q05", "text": "classe FusionConfig paramètre k", "qtype": "code", "lang": "fr", "groups": ["eng"], "relevant": {"code-rrf": 2}}
+{"id": "q06", "text": "greedy_compile token budget", "qtype": "code", "lang": "en", "groups": ["eng"], "relevant": {"code-knapsack": 2, "doc-budget-fr": 1}}
+{"id": "q07", "text": "comment fonctionne la sécurité au niveau des lignes ?", "qtype": "doc", "lang": "fr", "groups": ["eng"], "relevant": {"doc-rls-fr": 2, "doc-rls-ar": 1}}
+{"id": "q08", "text": "sélection des passages sous budget de tokens", "qtype": "doc", "lang": "fr", "groups": ["all"], "relevant": {"doc-budget-fr": 2, "code-knapsack": 1}}
+{"id": "q09", "text": "pondération des canaux dans la fusion", "qtype": "doc", "lang": "fr", "groups": ["all"], "relevant": {"doc-rrf-fr": 2}}
+{"id": "q10", "text": "increase ef_search with selective filters", "qtype": "doc", "lang": "en", "groups": ["all"], "relevant": {"doc-hnsw-en": 2}}
+{"id": "q11", "text": "full text search stemming arabic french", "qtype": "doc", "lang": "en", "groups": ["all"], "relevant": {"doc-bm25-en": 2}}
+{"id": "q12", "text": "remove near duplicate passages", "qtype": "doc", "lang": "en", "groups": ["all"], "relevant": {"doc-mmr-en": 2}}
+{"id": "q13", "text": "compare open source embedding models", "qtype": "doc", "lang": "en", "groups": ["all"], "relevant": {"doc-embed-en": 2, "doc-embed-ar": 1}}
+{"id": "q14", "text": "كيف يتم تصفية المستندات حسب الصلاحيات", "qtype": "doc", "lang": "ar", "groups": ["all"], "relevant": {"doc-rls-ar": 2, "doc-rls-fr": 1}}
+{"id": "q15", "text": "اقتطاع ماتريوشكا للمتجهات", "qtype": "doc", "lang": "ar", "groups": ["all"], "relevant": {"doc-embed-ar": 2, "doc-embed-en": 1}}
+{"id": "q16", "text": "quelle décision a été prise en réunion sur le reranking ?", "qtype": "meeting", "lang": "fr", "groups": ["eng"], "relevant": {"meet-sprint-fr": 2}}
+{"id": "q17", "text": "what did the architecture meeting decide about permissions", "qtype": "meeting", "lang": "en", "groups": ["eng"], "relevant": {"meet-arch-en": 2}}
+{"id": "q18", "text": "قرار الاجتماع حول ميزانية الرموز", "qtype": "meeting", "lang": "ar", "groups": ["all"], "relevant": {"meet-ar": 2}}
+{"id": "q19", "text": "compte-rendu sprint latence P95", "qtype": "meeting", "lang": "fr", "groups": ["eng"], "relevant": {"meet-sprint-fr": 2}}
+{"id": "q20", "text": "who owns HNSW tuning?", "qtype": "relational", "lang": "en", "groups": ["eng"], "relevant": {"meet-arch-en": 2, "doc-hnsw-en": 1}}
+{"id": "q21", "text": "qui est responsable du Cross-Encoder ?", "qtype": "relational", "lang": "fr", "groups": ["eng"], "relevant": {"meet-sprint-fr": 2, "code-rerank": 1}}
+{"id": "q22", "text": "what is pgvector linked to", "qtype": "relational", "lang": "en", "groups": ["all"], "relevant": {"doc-hnsw-en": 2}}
+{"id": "q23", "text": "grille salariale rémunération", "qtype": "doc", "lang": "fr", "groups": ["hr"], "relevant": {"doc-salary-hr": 2}}
+{"id": "q24", "text": "budget de tokens programmation dynamique", "qtype": "doc", "lang": "fr", "groups": ["all"], "relevant": {"doc-budget-fr": 2}}
