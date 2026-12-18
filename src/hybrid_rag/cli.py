@@ -92,14 +92,18 @@ def cmd_optimize(args) -> None:
     engine, train = _engine(exp), _queries(exp, "train")
     study = bayesian_search(lambda cfg: run(engine, train, cfg, warmup=0), exp.get("search", {}),
                             n_trials=args.trials or exp.get("n_trials", 50), seed=exp.get("seed", 42))
-    points = [t.user_attrs for t in study.trials if t.user_attrs]
+    done = [t for t in study.trials if t.user_attrs]  # essais terminés, indices alignés sur points
+    points = [t.user_attrs for t in done]
     front = pareto_front(points)
     knee = knee_point(points, front)
+    on_front = set(front)
     RESULTS.mkdir(exist_ok=True)
     out = RESULTS / f"{Path(args.config).stem}_pareto.json"
     out.write_text(json.dumps({
-        "front": [{"params": study.trials[i].params, **points[i]} for i in front],
-        "knee": {"params": study.trials[knee].params, **points[knee]},
+        "trials": [{"trial": t.number, "params": t.params, **points[i], "on_front": i in on_front}
+                   for i, t in enumerate(done)],
+        "front": [{"params": done[i].params, **points[i]} for i in front],
+        "knee": {"params": done[knee].params, **points[knee]},
     }, indent=2), encoding="utf-8")
     print(f"{len(front)} points sur le front de Pareto ; genou : {points[knee]}\n→ {out}")
 
