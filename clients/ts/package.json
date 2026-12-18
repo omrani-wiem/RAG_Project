@@ -1,0 +1,17 @@
+{
+  "name": "hybrid-rag-client",
+  "version": "0.1.0",
+  "description": "Client TypeScript de l'API de recherche hybride",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "bin": { "rag-search": "dist/cli.js" },
+  "scripts": {
+    "build": "tsc",
+    "search": "node dist/cli.js"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.6.0"
+  }
+}
