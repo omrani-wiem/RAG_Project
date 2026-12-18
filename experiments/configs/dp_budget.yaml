@@ -1,0 +1,12 @@
+# Compilation exacte (programmation dynamique) + sérialisation structurée + ef_search dynamique
+queries: data/sample/queries.jsonl
+embed_provider: hash
+use_reranker: true
+search:
+  ef_search_auto: true
+  rerank_top_k: 30
+  mmr_lambda: 0.6
+  token_budget: 2000
+  compiler: dp
+  serialization: structured
+  source_boost: {code: 0.85, doc: 1.1, meeting: 1.0}

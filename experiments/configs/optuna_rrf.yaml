@@ -1,0 +1,10 @@
+# Optimisation multi-objectif NSGA-II sur la partition train
+queries: data/sample/queries.jsonl
+embed_provider: hash
+use_reranker: true
+n_trials: 60
+seed: 42
+search:
+  channel_k: 50
+  ef_search: 40
+  serialization: mixed

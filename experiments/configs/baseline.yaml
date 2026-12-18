@@ -1,0 +1,14 @@
+# Baseline : poids par défaut du routeur, rerank Top-30, glouton, 2000 tokens
+queries: data/sample/queries.jsonl
+embed_provider: hash
+use_reranker: true
+search:
+  channel_k: 50
+  rrf_k: 60
+  ef_search: 40
+  rerank_top_k: 30
+  rerank_budget_ms: 800
+  mmr_lambda: 0.7
+  token_budget: 2000
+  compiler: greedy
+  serialization: mixed

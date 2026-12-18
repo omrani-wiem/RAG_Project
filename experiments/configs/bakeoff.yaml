@@ -1,0 +1,10 @@
+# Bake-off des embeddings (Lot 1). Décommenter les modèles disponibles.
+corpus: data/sample/corpus.jsonl
+queries: data/sample/queries.jsonl
+models:
+  - {provider: hash}
+  # - {provider: tei, model: BAAI/bge-m3}
+  # - {provider: tei, model: Qwen/Qwen3-Embedding-4B}
+  # - {provider: tei, model: Qwen/Qwen3-Embedding-8B}
+  # - {provider: ollama, model: qwen3-embedding:4b}
+  # - {provider: openai, model: text-embedding-3-large}

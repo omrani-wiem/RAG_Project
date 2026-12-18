@@ -1,0 +1,9 @@
+# Ablation : sans Cross-Encoder ni MMR
+queries: data/sample/queries.jsonl
+embed_provider: hash
+use_reranker: false
+search:
+  rerank_top_k: 0
+  mmr_lambda: 1.0
+  token_budget: 2000
+  compiler: greedy
