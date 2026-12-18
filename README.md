@@ -40,6 +40,7 @@ Structurel   Lexical          Dense            Graphe
 | `src/hybrid_rag/optim/` | Grid search, Optuna multi-objectif, front de Pareto, ef_search |
 | `src/hybrid_rag/policy/` | Politique d'inférence hors-ligne (< 5 ms) |
 | `clients/ts/` | Client TypeScript de l'API de recherche |
+| `web/` | Interface web React + TypeScript (recherche interactive, tableaux de bord d'expériences) |
 | `experiments/configs/` | Configurations d'expériences (YAML) |
 | `data/sample/` | Mini-corpus multilingue + requêtes annotées |
 
@@ -56,6 +57,23 @@ python -m hybrid_rag.cli evaluate experiments/configs/baseline.yaml
 python -m hybrid_rag.cli optimize experiments/configs/optuna_rrf.yaml
 pytest
 ```
+
+## Interface web
+
+```bash
+# terminal 1 : API (lit aussi les résultats d'expériences dans results/)
+uvicorn hybrid_rag.api:app --port 8000
+
+# terminal 2 : interface
+cd web && npm install && npm run dev      # http://localhost:5173
+```
+
+- **Recherche** : requête FR/EN/AR/code, groupes ACL, réglages du pipeline (reranking, λ MMR,
+  budget de tokens, glouton vs DP, format MCP) ; affiche la latence par étape, le rang de chaque
+  passage dans les 4 canaux, les passages retenus dans le contexte et le contexte compilé.
+- **Expériences** : runs d'évaluation, comparaison statistique contre une référence (bootstrap
+  apparié + Holm-Bonferroni, IC 95 %), front de Pareto des essais Optuna, rappel/latence HNSW selon
+  `ef_search` et la sélectivité RLS, bake-off des embeddings. Chaque graphique a une vue tableau.
 
 ## Lots de travail
 
