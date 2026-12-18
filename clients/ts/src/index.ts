@@ -79,7 +79,13 @@ export interface ParetoPoint extends RunSummary {
   params: Record<string, number | string>;
 }
 
+export interface ParetoTrial extends ParetoPoint {
+  trial: number;
+  on_front: boolean;
+}
+
 export interface ParetoFile {
+  trials?: ParetoTrial[]; // absent dans les fichiers produits avant cette version
   front: ParetoPoint[];
   knee: ParetoPoint;
 }
