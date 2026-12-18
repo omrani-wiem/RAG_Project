@@ -168,6 +168,6 @@ def _fetch_meta(conn, ids: list[int]) -> dict[int, dict]:
     ).fetchall()
     return {
         r[0]: {"content": r[1], "n_tokens": r[2], "source_type": r[3], "lang": r[4], "title": r[5],
-               "embedding": np.asarray(r[6], dtype=np.float32) if r[6] is not None else None}
+               "embedding": np.asarray(r[6].to_numpy(), dtype=np.float32) if r[6] is not None else None}
         for r in rows
     }

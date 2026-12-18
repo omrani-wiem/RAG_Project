@@ -8,6 +8,7 @@ venv/
 .mypy_cache/
 .ruff_cache/
 results/
+/docs/description_projet.md
 *.db
 node_modules/
 clients/ts/dist/

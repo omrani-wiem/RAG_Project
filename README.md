@@ -75,6 +75,12 @@ cd web && npm install && npm run dev      # http://localhost:5173
   apparié + Holm-Bonferroni, IC 95 %), front de Pareto des essais Optuna, rappel/latence HNSW selon
   `ef_search` et la sélectivité RLS, bake-off des embeddings. Chaque graphique a une vue tableau.
 
+### Capture de l'interface
+
+![Interface de recherche Hybrid RAG Bench affichant une requête, les latences du pipeline et les passages récupérés](docs/images/hybrid-rag-search.png)
+
+![Interface de recherche Hybrid RAG Bench avec une requête en arabe et ses résultats](docs/images/hybrid-rag-search-ar.png)
+
 ## Lots de travail
 
 1. **Bake-off** : modèles d'embeddings (Qwen3-Embedding, BGE-M3, API) avec troncature
