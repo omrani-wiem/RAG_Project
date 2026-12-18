@@ -27,6 +27,9 @@ export interface SearchHit {
   score: number;
   rerank_score: number | null;
   channels: Partial<Record<Channel, number>>;
+  n_tokens: number;
+  in_context: boolean;
+  snippet: string;
 }
 
 export interface SearchResponse {
@@ -37,20 +40,114 @@ export interface SearchResponse {
   timings_ms: Record<string, number>;
 }
 
+export type ResultKind = "run" | "pareto" | "bakeoff" | "hnsw" | "other";
+
+export interface RunSummary {
+  "recall@10": number;
+  mrr: number;
+  "ndcg@10": number;
+  latency_p50_ms: number;
+  latency_p95_ms: number;
+  tokens_mean: number;
+}
+
+export interface ResultFile {
+  name: string;
+  kind: ResultKind;
+  summary: RunSummary | null;
+}
+
+export interface QueryRow {
+  id: string;
+  qtype: string | null;
+  lang: string | null;
+  profile: string;
+  "recall@10": number;
+  mrr: number;
+  "ndcg@10": number;
+  latency_ms: number;
+  tokens: number;
+}
+
+export interface RunFile {
+  config: SearchConfig;
+  summary: RunSummary;
+  per_query: QueryRow[];
+}
+
+export interface ParetoPoint extends RunSummary {
+  params: Record<string, number | string>;
+}
+
+export interface ParetoFile {
+  front: ParetoPoint[];
+  knee: ParetoPoint;
+}
+
+export interface HnswRow {
+  selectivity: number;
+  ef_search: number;
+  iterative_scan: boolean;
+  "recall@k": number;
+  returned_mean: number;
+  latency_p95_ms: number;
+}
+
+export interface BakeoffFile {
+  models: Array<{ model: string; docs_per_s: number } & Record<string, number | string>>;
+  serialization_tokens: Record<string, number>;
+}
+
+export interface Comparison {
+  config: string;
+  n_queries: number;
+  metric: string;
+  mean_a: number;
+  mean_b: number;
+  delta: number;
+  ci_low: number;
+  ci_high: number;
+  p_value: number;
+  p_adjusted: number;
+  significant: boolean;
+}
+
 export class HybridRagClient {
   constructor(private readonly baseUrl = "http://localhost:8000", private readonly timeoutMs = 5000) {}
 
-  async search(query: string, groups: string[] = ["all"], config: SearchConfig = {}): Promise<SearchResponse> {
-    const res = await fetch(`${this.baseUrl}/search`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ query, groups, config }),
-      signal: AbortSignal.timeout(this.timeoutMs),
+  private async request<T>(path: string, body?: unknown, timeoutMs = this.timeoutMs): Promise<T> {
+    const res = await fetch(`${this.baseUrl}${path}`, {
+      method: body === undefined ? "GET" : "POST",
+      headers: body === undefined ? undefined : { "Content-Type": "application/json" },
+      body: body === undefined ? undefined : JSON.stringify(body),
+      signal: AbortSignal.timeout(timeoutMs),
     });
     if (!res.ok) {
-      throw new Error(`Recherche échouée (${res.status}) : ${await res.text()}`);
+      let detail = await res.text();
+      try {
+        detail = JSON.parse(detail).detail ?? detail;
+      } catch {
+        /* réponse non JSON */
+      }
+      throw new Error(`${path} (${res.status}) : ${detail}`);
     }
-    return (await res.json()) as SearchResponse;
+    return (await res.json()) as T;
+  }
+
+  search(query: string, groups: string[] = ["all"], config: SearchConfig = {}): Promise<SearchResponse> {
+    return this.request("/search", { query, groups, config });
+  }
+
+  listResults(): Promise<ResultFile[]> {
+    return this.request("/results");
+  }
+
+  getResult<T = unknown>(name: string): Promise<T> {
+    return this.request(`/results/${encodeURIComponent(name)}`);
+  }
+
+  compare(baseline: string, runs: string[], resamples = 10_000): Promise<Comparison[]> {
+    return this.request("/compare", { baseline, runs, resamples }, 60_000);
   }
 
   async health(): Promise<boolean> {
