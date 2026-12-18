@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import math
-from typing import Mapping, Sequence
+from collections.abc import Mapping, Sequence
 
 
 def recall_at_k(ranked: Sequence, relevant: Mapping | set, k: int = 10) -> float:

@@ -8,7 +8,7 @@ type de source empêche le code d'écraser les documents (Lot 2).
 
 from __future__ import annotations
 
-from typing import Mapping, Sequence
+from collections.abc import Mapping, Sequence
 
 from .types import Candidate, Hit
 

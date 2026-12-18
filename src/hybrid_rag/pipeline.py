@@ -3,8 +3,8 @@
 from __future__ import annotations
 
 import time
+from collections.abc import Sequence
 from dataclasses import asdict, dataclass, field
-from typing import Sequence
 
 import numpy as np
 
@@ -41,7 +41,7 @@ class SearchConfig:
     final_k: int = 10
 
     @classmethod
-    def from_dict(cls, d: dict) -> "SearchConfig":
+    def from_dict(cls, d: dict) -> SearchConfig:
         known = {k: v for k, v in d.items() if k in cls.__dataclass_fields__}
         cfg = cls(**known)
         if "weights" in d:  # fusion partielle avec les valeurs par défaut

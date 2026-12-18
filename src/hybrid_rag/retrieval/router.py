@@ -15,7 +15,7 @@ _MEETING_HINTS = re.compile(
     r"\b(réunion|meeting|décid\w*|decid\w*|compte[- ]rendu|minutes|sprint|standup|اجتماع|قرار)\b",
     re.IGNORECASE,
 )
-_ENTITY_HINTS = re.compile(r"\b(qui|who|depend\w*|dépend\w*|relation|lié|linked|owner|responsable)\b", re.I)
+_ENTITY_HINTS = re.compile(r"\b(qui|who|depend\w*|dépend\w*|relation|lié|linked|owner|responsable)\b", re.IGNORECASE)
 
 
 @dataclass(frozen=True)

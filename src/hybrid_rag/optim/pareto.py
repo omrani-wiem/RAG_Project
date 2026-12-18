@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import Mapping, Sequence
+from collections.abc import Mapping, Sequence
 
 # sens de chaque objectif : +1 à maximiser, -1 à minimiser
 DEFAULT_OBJECTIVES: dict[str, int] = {"ndcg@10": +1, "latency_p95_ms": -1, "tokens_mean": -1}

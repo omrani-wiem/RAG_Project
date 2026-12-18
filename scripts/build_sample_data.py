@@ -208,12 +208,10 @@ def main() -> None:
     sys.stdout.reconfigure(encoding="utf-8")
     OUT.mkdir(parents=True, exist_ok=True)
     with open(OUT / "corpus.jsonl", "w", encoding="utf-8", newline="\n") as fh:
-        for doc in corpus:
-            fh.write(json.dumps(doc, ensure_ascii=False) + "\n")
+        fh.writelines(json.dumps(doc, ensure_ascii=False) + "\n" for doc in corpus)
     with open(OUT / "queries.jsonl", "w", encoding="utf-8", newline="\n") as fh:
-        for qid, qtype, lang, text, groups, rel in queries:
-            fh.write(json.dumps({"id": qid, "text": text, "qtype": qtype, "lang": lang,
-                                 "groups": groups, "relevant": rel}, ensure_ascii=False) + "\n")
+        fh.writelines(json.dumps({"id": qid, "text": text, "qtype": qtype, "lang": lang,
+                                 "groups": groups, "relevant": rel}, ensure_ascii=False) + "\n" for qid, qtype, lang, text, groups, rel in queries)
     print(f"{len(corpus)} documents, {len(queries)} requêtes → {OUT}")
 
 

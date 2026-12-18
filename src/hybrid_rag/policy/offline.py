@@ -14,9 +14,9 @@ from __future__ import annotations
 
 import json
 from collections import defaultdict
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Mapping, Sequence
 
 from ..retrieval.router import classify
 
@@ -60,7 +60,7 @@ class OfflinePolicy:
         alpha: float = 0.1,
         beta: float = 0.05,
         min_support: int = 3,
-    ) -> "OfflinePolicy":
+    ) -> OfflinePolicy:
         sums: dict[str, dict[str, float]] = defaultdict(lambda: defaultdict(float))
         counts: dict[str, dict[str, int]] = defaultdict(lambda: defaultdict(int))
         for arm, rows in logs.items():
@@ -89,5 +89,5 @@ class OfflinePolicy:
         Path(path).write_text(json.dumps(self.__dict__, ensure_ascii=False, indent=2), encoding="utf-8")
 
     @classmethod
-    def load(cls, path: str | Path) -> "OfflinePolicy":
+    def load(cls, path: str | Path) -> OfflinePolicy:
         return cls(**json.loads(Path(path).read_text(encoding="utf-8")))

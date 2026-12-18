@@ -7,7 +7,8 @@ contrôlée plutôt qu'un dépassement de la latence P95).
 from __future__ import annotations
 
 import time
-from typing import Protocol, Sequence
+from collections.abc import Sequence
+from typing import Protocol
 
 import httpx
 

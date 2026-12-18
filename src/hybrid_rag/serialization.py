@@ -7,7 +7,7 @@
 from __future__ import annotations
 
 import json
-from typing import Sequence
+from collections.abc import Sequence
 
 from .retrieval.types import Candidate
 from .tokens import count_tokens

@@ -12,7 +12,7 @@ def _encoder():
         import tiktoken
 
         return tiktoken.get_encoding("cl100k_base")
-    except Exception:  # tiktoken absent ou hors-ligne
+    except Exception:  # noqa: BLE001 - tiktoken absent ou hors-ligne
         return None
 
 

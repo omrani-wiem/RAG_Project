@@ -9,9 +9,9 @@ un document est pertinent si l'un de ses chunks est restitué. Format d'une requ
 from __future__ import annotations
 
 import json
+from collections.abc import Sequence
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Sequence
 
 import numpy as np
 
