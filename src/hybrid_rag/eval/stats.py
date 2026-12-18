@@ -7,8 +7,10 @@
 
 from __future__ import annotations
 
+import json
 from collections.abc import Sequence
 from dataclasses import dataclass
+from pathlib import Path
 
 import numpy as np
 
@@ -80,3 +82,19 @@ def compare_many(
         (name, PairedResult(**{**r.__dict__, "p_adjusted": pa, "significant": s}))
         for (name, r), pa, s in zip(raw, adj, rej)
     ]
+
+
+METRIC_NAMES = ("recall@10", "mrr", "ndcg@10")
+
+
+def load_run_metrics(path: str | Path, ids: Sequence[str] | None = None) -> dict[str, list[float]]:
+    """Charge un run sauvegardé (RunResult.save) en vecteurs par métrique, alignés
+    sur `ids` (ou triés par identifiant de requête) pour un appariement correct."""
+    rows = {r["id"]: r for r in json.loads(Path(path).read_text(encoding="utf-8"))["per_query"]}
+    order = list(ids) if ids is not None else sorted(rows)
+    return {m: [rows[q][m] for q in order] for m in METRIC_NAMES}
+
+
+def common_query_ids(paths: Sequence[str | Path]) -> list[str]:
+    sets = [{r["id"] for r in json.loads(Path(p).read_text(encoding="utf-8"))["per_query"]} for p in paths]
+    return sorted(set.intersection(*sets)) if sets else []

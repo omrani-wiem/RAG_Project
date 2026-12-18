@@ -72,15 +72,11 @@ def cmd_evaluate(args) -> None:
 
 def cmd_compare(args) -> None:
     """Compare des runs sauvegardés à une baseline (bootstrap apparié + Holm)."""
-    from .eval.stats import compare_many
+    from .eval.stats import common_query_ids, compare_many, load_run_metrics
 
-    def load(p):
-        data = json.loads(Path(p).read_text(encoding="utf-8"))
-        rows = sorted(data["per_query"], key=lambda r: r["id"])
-        return {m: [r[m] for r in rows] for m in ("recall@10", "mrr", "ndcg@10")}
-
-    base = load(args.baseline)
-    cands = {Path(p).stem: load(p) for p in args.runs}
+    ids = common_query_ids([args.baseline, *args.runs])
+    base = load_run_metrics(args.baseline, ids)
+    cands = {Path(p).stem: load_run_metrics(p, ids) for p in args.runs}
     print(f"{'config':30s} {'métrique':10s} {'Δ':>8s} {'IC95%':>20s} {'p':>8s} {'p_holm':>8s} sig")
     for name, r in compare_many(base, cands, n_resamples=args.resamples):
         print(f"{name:30s} {r.metric:10s} {r.delta:+8.4f} [{r.ci_low:+.4f}, {r.ci_high:+.4f}] "
