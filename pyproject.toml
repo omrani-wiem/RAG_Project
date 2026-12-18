@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hybrid-rag-bench"
+version = "0.1.0"
+description = "Benchmarking et optimisation multi-critères d'un moteur RAG hybride sous contraintes ACL et budget de tokens"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.26",
+    "psycopg[binary,pool]>=3.1",
+    "pgvector>=0.3",
+    "httpx>=0.27",
+    "pyyaml>=6.0",
+    "optuna>=3.6",
+    "fastapi>=0.110",
+    "uvicorn>=0.29",
+]
+
+[project.optional-dependencies]
+ml = ["sentence-transformers>=3.0", "tiktoken>=0.7"]
+dev = ["pytest>=8.0", "ruff>=0.4"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
